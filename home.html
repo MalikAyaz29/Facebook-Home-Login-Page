@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Facebook - Home</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --fb-blue: #1877f2;
+            --fb-bg: #f0f2f5;
+            --fb-white: #ffffff;
+            --fb-text-dim: #65676b;
+            --fb-hover: #e4e6eb;
+            --fb-border: #ced0d4;
+        }
+
+        body {
+            background-color: var(--fb-bg);
+            font-family: Segoe UI, Helvetica, Arial, sans-serif;
+            color: #1c1e21;
+        }
+
+        /* Navbar */
+        .navbar {
+            background-color: var(--fb-white);
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+            height: 56px;
+            padding: 0 16px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .fb-logo {
+            color: var(--fb-blue);
+            font-size: 40px;
+            cursor: pointer;
+        }
+
+        .search-bar {
+            background-color: var(--fb-bg);
+            border-radius: 50px;
+            padding: 7px 15px;
+            width: 280px;
+            display: flex;
+            align-items: center;
+        }
+
+        .search-bar input {
+            background: transparent;
+            border: none;
+            outline: none;
+            margin-left: 8px;
+            width: 100%;
+            font-size: 15px;
+        }
+
+        .nav-center .nav-item {
+            padding: 8px 30px;
+            margin: 0 5px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.2s;
+            color: var(--fb-text-dim);
+            font-size: 24px;
+        }
+
+        .nav-center .nav-item:hover {
+            background-color: var(--fb-hover);
+        }
+
+        .nav-center .nav-item.active {
+            color: var(--fb-blue);
+            border-bottom: 3px solid var(--fb-blue);
+            border-radius: 0;
+            padding-bottom: 5px;
+        }
+
+        .nav-right .icon-circle {
+            width: 40px;
+            height: 40px;
+            background-color: var(--fb-hover);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: 10px;
+            cursor: pointer;
+            font-size: 18px;
+        }
+
+        /* Sidebar */
+        .sidebar-item {
+            display: flex;
+            align-items: center;
+            padding: 10px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.1s;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .sidebar-item:hover {
+            background-color: var(--fb-hover);
+        }
+
+        .sidebar-item img,
+        .sidebar-item .icon-box {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            margin-right: 12px;
+            object-fit: cover;
+        }
+
+        .sidebar-item span {
+            font-weight: 500;
+            font-size: 15px;
+        }
+
+        /* Stories */
+        .stories-container {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 20px;
+            overflow-x: auto;
+            padding-bottom: 10px;
+        }
+
+        .story-card {
+            min-width: 110px;
+            height: 200px;
+            border-radius: 12px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+        }
+
+        .story-card:hover {
+            filter: brightness(0.9);
+        }
+
+        .story-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: 3px solid var(--fb-blue);
+            position: absolute;
+            top: 8px;
+            left: 8px;
+        }
+
+        .story-name {
+            position: absolute;
+            bottom: 8px;
+            left: 8px;
+            color: white;
+            font-weight: 600;
+            font-size: 13px;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Feed */
+        .feed-container {
+            max-width: 590px;
+            margin: 0 auto;
+        }
+
+        .card-fb {
+            background-color: var(--fb-white);
+            border-radius: 8px;
+            padding: 12px 16px;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+            margin-bottom: 16px;
+        }
+
+        .post-input-box {
+            background-color: var(--fb-bg);
+            border-radius: 20px;
+            padding: 8px 15px;
+            flex-grow: 1;
+            color: var(--fb-text-dim);
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .post-input-box:hover {
+            background-color: #e4e6eb;
+        }
+
+        .post-action-btn {
+            flex: 1;
+            padding: 8px;
+            border-radius: 8px;
+            cursor: pointer;
+            text-align: center;
+            font-weight: 600;
+            color: var(--fb-text-dim);
+            transition: 0.2s;
+        }
+
+        .post-action-btn:hover {
+            background-color: var(--fb-hover);
+        }
+
+        .post-header img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            margin-right: 12px;
+        }
+
+        .post-user {
+            font-weight: 600;
+            font-size: 15px;
+        }
+
+        .post-meta {
+            font-size: 13px;
+            color: var(--fb-text-dim);
+        }
+
+        .post-image {
+            width: calc(100% + 32px);
+            margin-left: -16px;
+            margin-top: 12px;
+            margin-bottom: 12px;
+        }
+
+        .post-stats {
+            padding: 10px 0;
+            display: flex;
+            justify-content: space-between;
+            color: var(--fb-text-dim);
+            font-size: 14px;
+            border-bottom: 1px solid var(--fb-hover);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar d-flex justify-content-between align-items-center">
+        <div class="d-flex align-items-center">
+            <i class="bi bi-facebook fb-logo me-2"></i>
+            <div class="search-bar d-none d-md-flex">
+                <i class="bi bi-search"></i>
+                <input type="text" placeholder="Search Facebook">
+            </div>
+        </div>
+
+        <div class="nav-center d-none d-lg-flex">
+            <div class="nav-item active"><i class="bi bi-house-door-fill"></i></div>
+            <div class="nav-item"><i class="bi bi-play-btn"></i></div>
+            <div class="nav-item"><i class="bi bi-shop"></i></div>
+            <div class="nav-item"><i class="bi bi-people"></i></div>
+        </div>
+
+        <div class="nav-right d-flex align-items-center">
+            <div class="icon-circle"><i class="bi bi-grid-3x3-gap-fill"></i></div>
+            <div class="icon-circle"><i class="bi bi-messenger"></i></div>
+            <div class="icon-circle"><i class="bi bi-bell-fill"></i></div>
+            <img src="https://ui-avatars.com/api/?name=User&background=random" class="rounded-circle ms-2"
+                style="width: 40px; height: 40px; cursor: pointer;">
+        </div>
+    </nav>
+
+    <div class="container-fluid py-3">
+        <div class="row">
+            <!-- Left Sidebar -->
+            <div class="col-lg-3 d-none d-lg-block">
+                <a href="#" class="sidebar-item">
+                    <img src="https://ui-avatars.com/api/?name=User&background=random">
+                    <span>Your Profile</span>
+                </a>
+                <a href="#" class="sidebar-item">
+                    <i class="bi bi-people-fill text-primary me-3 fs-4"></i>
+                    <span>Friends</span>
+                </a>
+                <a href="#" class="sidebar-item">
+                    <i class="bi bi-clock-history text-info me-3 fs-4"></i>
+                    <span>Memories</span>
+                </a>
+                <a href="#" class="sidebar-item">
+                    <i class="bi bi-people text-primary me-3 fs-4"></i>
+                    <span>Groups</span>
+                </a>
+                <a href="#" class="sidebar-item">
+                    <i class="bi bi-shop text-primary me-3 fs-4"></i>
+                    <span>Marketplace</span>
+                </a>
+                <a href="#" class="sidebar-item">
+                    <i class="bi bi-chevron-down icon-circle me-3"
+                        style="width: 36px; height: 36px; background-color: #e4e6eb;"></i>
+                    <span>See more</span>
+                </a>
+                <hr>
+                <div class="px-3 mb-2 fw-bold text-secondary">Your Shortcuts</div>
+                <a href="#" class="sidebar-item">
+                    <img src="https://picsum.photos/id/1/36/36" class="rounded-3">
+                    <span>Web Developers</span>
+                </a>
+            </div>
+
+            <!-- Main Feed -->
+            <div class="col-lg-6 col-md-12">
+                <div class="feed-container">
+                    <!-- Stories -->
+                    <div class="stories-container">
+                        <div class="story-card"
+                            style="background-image: linear-gradient(to bottom, transparent, rgba(0,0,0,0.4)), url('https://picsum.photos/id/10/110/200');">
+                            <i class="bi bi-plus-circle-fill text-primary bg-white rounded-circle"
+                                style="position: absolute; top: 8px; left: 8px; font-size: 24px;"></i>
+                            <span class="story-name">Create Story</span>
+                        </div>
+                        <div class="story-card" style="background-image: url('https://picsum.photos/id/20/110/200');">
+                            <img src="https://ui-avatars.com/api/?name=Alice&background=random" class="story-avatar">
+                            <span class="story-name">Awais Khan</span>
+                        </div>
+                        <div class="story-card" style="background-image: url('https://picsum.photos/id/30/110/200');">
+                            <img src="https://ui-avatars.com/api/?name=Bob&background=random" class="story-avatar">
+                            <span class="story-name">Waleed Qazi</span>
+                        </div>
+                        <div class="story-card" style="background-image: url('https://picsum.photos/id/40/110/200');">
+                            <img src="https://ui-avatars.com/api/?name=C&background=random" class="story-avatar">
+                            <span class="story-name">Ahmad Shafique</span>
+                        </div>
+                    </div>
+
+                    <!-- Create Post -->
+                    <div class="card-fb">
+                        <div class="d-flex align-items-center mb-3">
+                            <img src="https://ui-avatars.com/api/?name=User&background=random"
+                                class="rounded-circle me-2" style="width: 40px; height: 40px;">
+                            <div class="post-input-box">What's on your mind, User?</div>
+                        </div>
+                        <hr>
+                        <div class="d-flex">
+                            <div class="post-action-btn"><i class="bi bi-camera-video-fill text-danger me-2"></i>Live
+                                Video</div>
+                            <div class="post-action-btn"><i class="bi bi-images text-success me-2"></i>Photo/Video</div>
+                            <div class="post-action-btn"><i class="bi bi-emoji-smile-fill text-warning me-2"></i>Feeling
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sample Post -->
+                    <div class="card-fb">
+                        <div class="post-header d-flex justify-content-between">
+                            <div class="d-flex">
+                                <img src="https://ui-avatars.com/api/?name=Tech+Daily&background=333&color=fff">
+                                <div>
+                                    <div class="post-user">Tech Daily</div>
+                                    <div class="post-meta">3 hours ago &bull; <i class="bi bi-globe-americas"></i></div>
+                                </div>
+                            </div>
+                            <i class="bi bi-three-dots fs-5"></i>
+                        </div>
+                        <div class="mt-2">
+                            Check out this amazing new workspace setup! Minimalist and productive. 🚀
+                        </div>
+                        <img src="https://picsum.photos/id/160/600/400" class="post-image">
+                        <div class="post-stats">
+                            <span><i class="bi bi-hand-thumbs-up-fill text-primary"></i> 452</span>
+                            <span>12 Comments &bull; 8 Shares</span>
+                        </div>
+                        <div class="d-flex mt-2">
+                            <div class="post-action-btn"><i class="bi bi-hand-thumbs-up me-2"></i>Like</div>
+                            <div class="post-action-btn"><i class="bi bi-chat-square me-2"></i>Comment</div>
+                            <div class="post-action-btn"><i class="bi bi-share me-2"></i>Share</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Sidebar -->
+            <div class="col-lg-3 d-none d-xl-block">
+                <div class="px-3 mt-2 fw-bold text-secondary d-flex justify-content-between align-items-center">
+                    Contacts
+                    <div class="d-flex gap-3 fs-6">
+                        <i class="bi bi-camera-video-fill"></i>
+                        <i class="bi bi-search"></i>
+                        <i class="bi bi-three-dots"></i>
+                    </div>
+                </div>
+                <a href="#" class="sidebar-item">
+                    <div class="position-relative me-3">
+                        <img src="https://ui-avatars.com/api/?name=Alice&background=random" class="rounded-circle"
+                            style="width: 36px; height: 36px;">
+                        <span
+                            class="position-absolute bottom-0 end-0 p-1 bg-success border border-light rounded-circle"></span>
+                    </div>
+                    <span>Alice Johnson</span>
+                </a>
+                <a href="#" class="sidebar-item">
+                    <div class="position-relative me-3">
+                        <img src="https://ui-avatars.com/api/?name=Bob&background=random" class="rounded-circle"
+                            style="width: 36px; height: 36px;">
+                        <span
+                            class="position-absolute bottom-0 end-0 p-1 bg-success border border-light rounded-circle"></span>
+                    </div>
+                    <span>Bob Wilson</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
